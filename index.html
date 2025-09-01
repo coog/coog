@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Component Demo - TypeScript</title>
+</head>
+<body>
+    <h1>Demo komponentu Hello (TypeScript)</h1>
+    
+    <!-- Sposób 1: Automatyczne inicjalizowanie z data-* atrybutami -->
+    <div data-hello-component data-name="TypeScript" data-message="Witaj"></div>
+    
+    <!-- Sposób 2: Ręczne inicjalizowanie -->
+    <div id="manual-hello"></div>
+    
+    <!-- Sposób 3: Domyślne wartości -->
+    <div data-hello-component></div>
+
+    <script type="module" src="dist/main.js"></script>
+    <script type="module">
+        import { createHelloComponent } from './dist/main.js';
+        
+        // Przykład ręcznego tworzenia komponentu
+        createHelloComponent('#manual-hello', {
+            name: 'Developer',
+            message: 'Cześć'
+        });
+    </script>
+</body>
+</html>
